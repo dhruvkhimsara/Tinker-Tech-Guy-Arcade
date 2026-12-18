@@ -435,16 +435,6 @@ def generate_arcade():
         .setting-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
         .setting-item:not(:last-child) { border-bottom: 1px solid rgba(255, 255, 255, 0.04); margin-bottom: 8px; }
 
-        .account-form-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
-        .account-input { background: rgba(20, 20, 22, 0.8); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; padding: 10px 14px; color: var(--text-main); outline: none; }
-        .account-input:focus { border-color: var(--accent-green); }
-
-        .account-btn { background: var(--accent-green); color: #000; border: none; padding: 10px; border-radius: 8px; font-weight: 800; cursor: pointer; text-transform: uppercase; }
-
-        .account-card { display: flex; align-items: center; gap: 15px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); padding: 15px; border-radius: 12px; }
-        .account-avatar-display { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--accent-green); object-fit: cover; background: rgba(0,255,136,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; overflow: hidden; }
-        .account-avatar-display img { width: 100%; height: 100%; object-fit: cover; }
-
         .color-picker-wrapper { display: flex; gap: 10px; align-items: center; }
         input[type="color"] { -webkit-appearance: none; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; background: none; }
         input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
@@ -506,7 +496,6 @@ def generate_arcade():
 
             <div class="settings-tabs">
                 <button class="settings-tab-btn active" onclick="switchSettingsTab('general', this)">General</button>
-                <button class="settings-tab-btn" onclick="switchSettingsTab('account', this)">Account Profile</button>
                 <button class="settings-tab-btn" onclick="switchSettingsTab('analytics', this)">Playtime & History</button>
             </div>
 
@@ -546,60 +535,6 @@ def generate_arcade():
                         <span class="setting-label">Overlay Framerate (FPS)</span>
                         <label class="switch"><input type="checkbox" id="fps-toggle" onchange="toggleFpsSetting(this)"><span class="slider"></span></label>
                     </div>
-                </div>
-            </div>
-
-            <!-- Account Tab -->
-            <div id="tab-account" class="settings-tab-content">
-                <div id="account-logged-out" style="display: block;">
-                    <div class="settings-group">
-                        <div class="settings-group-title">Create or Login Profile</div>
-                        <div class="account-form-group">
-                            <label style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">Username</label>
-                            <input type="text" id="acc-username" class="account-input" placeholder="Enter username..." autocomplete="off">
-                        </div>
-                        <div class="account-form-group">
-                            <label style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">Passcode / PIN</label>
-                            <input type="password" id="acc-passcode" class="account-input" placeholder="Enter passcode..." autocomplete="off">
-                        </div>
-                        <div class="account-form-group">
-                            <label style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">Profile Picture</label>
-                            <label class="file-upload-btn">Upload Circular Avatar <input type="file" accept="image/*" style="display: none;" onchange="handleNewUserAvatar(event)"></label>
-                        </div>
-                        <button class="account-btn" onclick="cloudAuthAction('register')">Create Account</button>
-                        <button class="account-btn" style="background: transparent; border: 1px solid var(--accent-green); color: var(--accent-green); margin-top: 8px;" onclick="cloudAuthAction('login')">Sign In</button>
-                    </div>
-                </div>
-
-                <div id="account-logged-in" style="display: none;">
-                    <div class="account-card">
-                        <div class="account-avatar-display" id="profile-avatar-box">👾</div>
-                        <div style="flex: 1;">
-                            <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Signed in as</div>
-                            <div id="profile-username-display" style="font-size: 1.2rem; font-weight: 900; color: var(--accent-green);">Player</div>
-                        </div>
-                    </div>
-                    <div style="margin-top: 15px;">
-                        <button class="account-btn" id="toggle-edit-mode-btn" style="width: 100%; background: transparent; border: 1px solid var(--accent-green); color: var(--accent-green);" onclick="toggleAccountEditSection()">Edit Account Details</button>
-                    </div>
-                    <div class="settings-group" id="account-edit-section" style="margin-top: 15px; display: none;">
-                        <div class="settings-group-title">Edit Account Details</div>
-                        <div class="account-form-group">
-                            <label style="font-size: 0.8rem; color: var(--text-muted);">New Username</label>
-                            <input type="text" id="edit-username" class="account-input" autocomplete="off">
-                        </div>
-                        <div class="account-form-group">
-                            <label style="font-size: 0.8rem; color: var(--text-muted);">New Passcode</label>
-                            <input type="password" id="edit-passcode" class="account-input" autocomplete="off">
-                        </div>
-                        <div class="account-form-group">
-                            <label style="font-size: 0.8rem; color: var(--text-muted);">New Profile Picture</label>
-                            <label class="file-upload-btn">Choose Image <input type="file" accept="image/*" style="display: none;" onchange="handleEditUserAvatar(event)"></label>
-                        </div>
-                        <button class="account-btn" onclick="saveAccountEdits()">Save Profile Edits</button>
-                    </div>
-                    <button class="account-btn" style="background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid #ef4444; margin-top: 15px; width: 100%;" onclick="logoutAccount()">Sign Out</button>
-                    <button class="account-btn" style="background: #ef4444; color: #fff; border: none; margin-top: 10px; width: 100%;" onclick="deleteCloudAccount()">Delete Account</button>
                 </div>
             </div>
 
@@ -678,29 +613,31 @@ __CARDS_PLACEHOLDER__
         const settingsModal = document.getElementById('settings-modal');
         const fpsOverlay = document.getElementById('fps-overlay');
 
-        // Split Base64 Token to bypass GitHub's scanning pattern matchers
-        const part1 = "Z2hw_r2ED7E2mw4wpmKVylm";
-        const part2 = "SWd4RGJESmpZVVJTTjQ5RlJUMQ==";
-        const ENCODED_TOKEN = part1 + part2;
-        const GIST_ID = "b0c5cf08f72b3303f5feed94eaecad45";
-
-        function getGithubAuthHeader() {
-            return 'token ' + atob(ENCODED_TOKEN);
-        }
-
         let isGameRunning = false;
         let showFps = false;
         let fpsInterval = null;
-        let temporaryAvatarData = '👾';
+        // Arcade statistics are stored only in this browser/device.
+        // A new key intentionally starts this local-only version with fresh data.
+        const ARCADE_DATA_STORAGE_KEY = 'arcadeLocalData';
 
-        let arcadeData = JSON.parse(localStorage.getItem('arcadeAnalytics')) || {
+        let arcadeData = JSON.parse(localStorage.getItem(ARCADE_DATA_STORAGE_KEY)) || {
             favorites: [],
             weeklyMinutes: [0, 0, 0, 0, 0, 0, 0],
             history: [],
             recentGames: []
         };
 
-        let currentAccount = JSON.parse(localStorage.getItem('arcadeAccount')) || null;
+        function saveArcadeData() {
+            try {
+                localStorage.setItem(ARCADE_DATA_STORAGE_KEY, JSON.stringify(arcadeData));
+            } catch (err) {
+                console.error('Unable to save arcade data to local storage:', err);
+            }
+        }
+
+        // Create the fresh local data record immediately, then keep it updated every 10 seconds.
+        saveArcadeData();
+        setInterval(saveArcadeData, 10000);
         let userSettings = JSON.parse(localStorage.getItem('userCustomSettings')) || { accent: '#00ff88', wallpaper: '' };
 
         if (userSettings.accent) {
@@ -714,7 +651,6 @@ __CARDS_PLACEHOLDER__
 
         function openSettingsModal() {
             settingsModal.style.display = 'flex';
-            checkAccountUIState();
             updateAnalyticsUI();
         }
 
@@ -806,87 +742,6 @@ __CARDS_PLACEHOLDER__
             }
         }
 
-        async function fetchGistDatabase() {
-            const res = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
-                headers: { 'Authorization': getGithubAuthHeader() }
-            });
-            if (!res.ok) throw new Error('Failed to fetch Gist database');
-            const data = await res.json();
-            return JSON.parse(data.files['arcade_db.json'].content);
-        }
-
-        async function updateGistDatabase(updatedDb) {
-            const res = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
-                method: 'PATCH',
-                headers: {
-                    'Authorization': getGithubAuthHeader(),
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    files: {
-                        'arcade_db.json': {
-                            content: JSON.stringify(updatedDb, null, 2)
-                        }
-                    }
-                })
-            });
-            if (!res.ok) throw new Error('Failed to update Gist database');
-        }
-
-        function toggleAccountEditSection() {
-            const editSection = document.getElementById('account-edit-section');
-            const toggleBtn = document.getElementById('toggle-edit-mode-btn');
-            if (editSection.style.display === 'none') {
-                editSection.style.display = 'block';
-                toggleBtn.textContent = 'Hide Edit Details';
-            } else {
-                editSection.style.display = 'none';
-                toggleBtn.textContent = 'Edit Account Details';
-            }
-        }
-
-        function cropImageToCircle(file, callback) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const size = Math.min(img.width, img.height);
-                    canvas.width = 150;
-                    canvas.height = 150;
-                    const ctx = canvas.getContext('2d');
-                    ctx.beginPath();
-                    ctx.arc(75, 75, 75, 0, Math.PI * 2);
-                    ctx.clip();
-                    ctx.drawImage(img, (img.width - size) / 2, (img.height - size) / 2, size, size, 0, 0, 150, 150);
-                    callback(canvas.toDataURL('image/png'));
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function handleNewUserAvatar(event) {
-            const file = event.target.files[0];
-            if (file) {
-                cropImageToCircle(file, (dataUrl) => {
-                    temporaryAvatarData = dataUrl;
-                });
-            }
-        }
-
-        function handleEditUserAvatar(event) {
-            const file = event.target.files[0];
-            if (file && currentAccount) {
-                cropImageToCircle(file, (dataUrl) => {
-                    currentAccount.avatar = dataUrl;
-                    localStorage.setItem('arcadeAccount', JSON.stringify(currentAccount));
-                    checkAccountUIState();
-                    cloudSyncSave();
-                });
-            }
-        }
-
         function updateFavoritesBar() {
             const barContainer = document.getElementById('favorites-bar-container');
             const scrollList = document.getElementById('favorites-scroll-list');
@@ -937,9 +792,8 @@ __CARDS_PLACEHOLDER__
                 starBtn.classList.add('active');
             }
 
-            localStorage.setItem('arcadeAnalytics', JSON.stringify(arcadeData));
+            saveArcadeData();
             updateFavoritesBar();
-            if (currentAccount) cloudSyncSave();
         }
 
         function recordPlayTime(gameName, secondsElapsed) {
@@ -963,8 +817,7 @@ __CARDS_PLACEHOLDER__
 
             if (arcadeData.history.length > 10) arcadeData.history.pop();
 
-            localStorage.setItem('arcadeAnalytics', JSON.stringify(arcadeData));
-            if (currentAccount) cloudSyncSave();
+            saveArcadeData();
         }
 
         function formatDuration(totalSeconds) {
@@ -1013,154 +866,6 @@ __CARDS_PLACEHOLDER__
                     `;
                     historyContainer.appendChild(row);
                 });
-            }
-        }
-
-        async function cloudAuthAction(actionType) {
-            const usernameInput = document.getElementById('acc-username').value.trim();
-            const passcodeInput = document.getElementById('acc-passcode').value.trim();
-
-            if (!usernameInput || !passcodeInput) {
-                alert('Please enter both a username and passcode.');
-                return;
-            }
-
-            try {
-                let db = await fetchGistDatabase();
-                if (!db.users) db.users = [];
-
-                let userIndex = db.users.findIndex(u => u.username.toLowerCase() === usernameInput.toLowerCase());
-
-                if (actionType === 'register') {
-                    if (userIndex !== -1) {
-                        alert('Username already exists.');
-                        return;
-                    }
-                    const newUser = {
-                        username: usernameInput,
-                        passcode: passcodeInput,
-                        avatar: temporaryAvatarData,
-                        data: arcadeData
-                    };
-                    db.users.push(newUser);
-                    currentAccount = { username: usernameInput, passcode: passcodeInput, avatar: temporaryAvatarData };
-                } else {
-                    if (userIndex === -1) {
-                        alert('Account not found.');
-                        return;
-                    }
-                    if (db.users[userIndex].passcode !== passcodeInput) {
-                        alert('Incorrect passcode.');
-                        return;
-                    }
-                    currentAccount = { 
-                        username: db.users[userIndex].username, 
-                        passcode: db.users[userIndex].passcode, 
-                        avatar: db.users[userIndex].avatar || '👾' 
-                    };
-                    if (db.users[userIndex].data) {
-                        arcadeData = db.users[userIndex].data;
-                        localStorage.setItem('arcadeAnalytics', JSON.stringify(arcadeData));
-                        updateFavoritesBar();
-                    }
-                }
-
-                await updateGistDatabase(db);
-                localStorage.setItem('arcadeAccount', JSON.stringify(currentAccount));
-                checkAccountUIState();
-            } catch (err) {
-                console.error(err);
-                alert('Cloud authentication error. Please check console.');
-            }
-        }
-
-        async function cloudSyncSave() {
-            if (!currentAccount) return;
-            try {
-                let db = await fetchGistDatabase();
-                if (!db.users) db.users = [];
-
-                let userIndex = db.users.findIndex(u => u.username.toLowerCase() === currentAccount.username.toLowerCase());
-                if (userIndex !== -1) {
-                    db.users[userIndex].data = arcadeData;
-                    db.users[userIndex].avatar = currentAccount.avatar;
-                    db.users[userIndex].passcode = currentAccount.passcode;
-                    db.users[userIndex].username = currentAccount.username;
-                }
-
-                await updateGistDatabase(db);
-            } catch (err) {
-                console.error(err);
-            }
-        }
-
-        // Auto-save every 10 seconds in the background when logged in
-        setInterval(() => {
-            if (currentAccount) {
-                cloudSyncSave();
-            }
-        }, 10000);
-
-        async function deleteCloudAccount() {
-            if (!currentAccount) return;
-            const confirmDelete = confirm(`Are you sure you want to delete your account "${currentAccount.username}"? This will permanently remove your profile from the cloud database.`);
-            if (!confirmDelete) return;
-
-            try {
-                let db = await fetchGistDatabase();
-                if (!db.users) db.users = [];
-
-                db.users = db.users.filter(u => u.username.toLowerCase() !== currentAccount.username.toLowerCase());
-
-                await updateGistDatabase(db);
-                logoutAccount();
-                alert('Account deleted successfully. Reloading arcade...');
-                location.reload();
-            } catch (err) {
-                console.error(err);
-                alert('Failed to delete account from cloud database.');
-            }
-        }
-
-        function saveAccountEdits() {
-            if (!currentAccount) return;
-            const newName = document.getElementById('edit-username').value.trim();
-            const newPass = document.getElementById('edit-passcode').value.trim();
-
-            if (newName) currentAccount.username = newName;
-            if (newPass) currentAccount.passcode = newPass;
-
-            localStorage.setItem('arcadeAccount', JSON.stringify(currentAccount));
-            checkAccountUIState();
-            cloudSyncSave();
-            alert('Profile updated successfully!');
-        }
-
-        function logoutAccount() {
-            currentAccount = null;
-            localStorage.removeItem('arcadeAccount');
-            checkAccountUIState();
-        }
-
-        function checkAccountUIState() {
-            const loggedOutDiv = document.getElementById('account-logged-out');
-            const loggedInDiv = document.getElementById('account-logged-in');
-
-            if (currentAccount) {
-                loggedOutDiv.style.display = 'none';
-                loggedInDiv.style.display = 'block';
-                document.getElementById('profile-username-display').textContent = currentAccount.username;
-                document.getElementById('edit-username').value = currentAccount.username;
-                
-                const avatarBox = document.getElementById('profile-avatar-box');
-                if (currentAccount.avatar.startsWith('data:image')) {
-                    avatarBox.innerHTML = `<img src="${currentAccount.avatar}" alt="Avatar">`;
-                } else {
-                    avatarBox.textContent = currentAccount.avatar;
-                }
-            } else {
-                loggedOutDiv.style.display = 'block';
-                loggedInDiv.style.display = 'none';
             }
         }
 
@@ -1248,7 +953,7 @@ __CARDS_PLACEHOLDER__
     with open(INDEX_FILE, 'w', encoding='utf-8') as f:
         f.write(full_html_content)
     
-    print("Arcade sync successful! 10-second auto-save loop active.")
+    print("Arcade generation successful! Local 10-second auto-save is active.")
 
 if __name__ == '__main__':
     generate_arcade()
